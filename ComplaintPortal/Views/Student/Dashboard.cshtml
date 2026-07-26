@@ -1,0 +1,100 @@
+﻿@model List<ComplaintPortal.Models.Complaint>
+@{
+    ViewData["Title"] = "My Complaints";
+}
+
+<div class="page-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <h3>My Complaints</h3>
+    <a href="/Student/Submit" class="btn btn-primary">
+        <i data-lucide="plus" style="width:16px;height:16px;"></i> New Complaint
+    </a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="card">
+        <div class="card-body text-center py-5">
+            <i data-lucide="inbox" style="width:48px;height:48px;color:var(--text-muted);margin-bottom:1rem;"></i>
+            <p class="text-muted mb-3">You haven't submitted any complaints yet.</p>
+            <a href="/Student/Submit" class="btn btn-primary">Submit Your First Complaint</a>
+        </div>
+    </div>
+}
+else
+{
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+            <div class="stat-card">
+                <div class="stat-label">Total</div>
+                <div class="stat-value blue">@Model.Count</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="stat-card">
+                <div class="stat-label">Pending</div>
+                <div class="stat-value amber">@Model.Count(c => c.Status == "Pending")</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="stat-card">
+                <div class="stat-label">Resolved</div>
+                <div class="stat-value green">@Model.Count(c => c.Status == "Resolved")</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="stat-card">
+                <div class="stat-label">Rejected</div>
+                <div class="stat-value red">@Model.Count(c => c.Status == "Rejected")</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-wrapper">
+        <div class="p-3 pb-0 d-flex align-items-center gap-2">
+            <i data-lucide="search" style="width:16px;height:16px;color:var(--text-muted);"></i>
+            <input type="text" id="searchBox" class="form-control search-input" placeholder="Search complaints..." style="max-width:300px;padding-left:34px;">
+        </div>
+        <table class="table table-hover" id="complaintsTable">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Status</th>
+                    <th>Submitted</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var c in Model)
+                {
+                    <tr>
+                        <td class="text-muted">@c.Id</td>
+                        <td class="fw-medium">@c.Title</td>
+                        <td><span class="badge bg-secondary">@c.Category</span></td>
+                        <td>
+                            <span class="badge @(c.Status == "Resolved" ? "bg-success" :
+                                                                    c.Status == "Rejected" ? "bg-danger" :
+                                                                    c.Status == "In Progress" ? "bg-warning" : "bg-info")">
+                                @c.Status
+                            </span>
+                        </td>
+                        <td class="text-muted">@c.SubmittedAt.ToString("dd MMM yyyy")</td>
+                        <td><a href="/Student/Details/@c.Id" class="btn btn-sm btn-outline-primary">View</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@section Scripts {
+    <script>
+        $('#searchBox').on('keyup', function () {
+            var val = $(this).val().toLowerCase();
+            $('#complaintsTable tbody tr').each(function () {
+                $(this).toggle($(this).text().toLowerCase().indexOf(val) > -1);
+            });
+        });
+    </script>
+}

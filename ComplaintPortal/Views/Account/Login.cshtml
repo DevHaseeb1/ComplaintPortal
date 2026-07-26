@@ -1,0 +1,51 @@
+﻿@model ComplaintPortal.Models.ViewModels.LoginVM
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="row justify-content-center" style="margin-top: 3rem;">
+    <div class="col-md-5 col-lg-4">
+        <div class="card">
+            <div class="card-body p-4">
+                <div class="text-center mb-4">
+                    <div class="hero-icon" style="width:56px;height:56px;border-radius:16px;margin:0 auto 1rem;">
+                        <i data-lucide="log-in" style="width:24px;height:24px;"></i>
+                    </div>
+                    <h3 class="mb-1">Welcome Back</h3>
+                    <p class="text-muted small mb-0">Sign in to your account</p>
+                </div>
+                <form asp-action="Login" method="post">
+                    <div asp-validation-summary="All" class="text-danger small mb-3"></div>
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label"></label>
+                        <input asp-for="Email" class="form-control" placeholder="you@example.com" autocomplete="email" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label"></label>
+                        <div class="input-group">
+                            <input asp-for="Password" type="password" class="form-control" id="loginPassword" autocomplete="current-password" />
+                            <button type="button" class="btn btn-outline-secondary" id="togglePassword" style="font-size:13px;">Show</button>
+                        </div>
+                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 py-2" style="gap:8px;">
+                        <i data-lucide="log-in" style="width:16px;height:16px;"></i> Sign In
+                    </button>
+                </form>
+                <p class="text-center mt-3 small text-muted">No account? <a href="/Account/Register">Create one</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $('#togglePassword').on('click', function () {
+            var pw = $('#loginPassword');
+            var type = pw.attr('type') === 'password' ? 'text' : 'password';
+            pw.attr('type', type);
+            $(this).text(type === 'password' ? 'Show' : 'Hide');
+        });
+    </script>
+}

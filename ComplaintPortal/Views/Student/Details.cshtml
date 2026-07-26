@@ -1,0 +1,42 @@
+﻿@model ComplaintPortal.Models.Complaint
+@{
+    ViewData["Title"] = "Complaint Details";
+}
+
+<div class="card">
+    <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+            <h4>@Model.Title</h4>
+            <span class="badge @(Model.Status == "Resolved" ? "bg-success" :
+                                                Model.Status == "Rejected" ? "bg-danger" :
+                                                Model.Status == "In Progress" ? "bg-warning" : "bg-info")"
+                  style="font-size:13px;padding:5px 14px;">
+                @Model.Status
+            </span>
+        </div>
+
+        <div class="d-flex flex-wrap gap-3 mb-3 small text-muted">
+            <span><strong>Category:</strong> @Model.Category</span>
+            <span><strong>Submitted:</strong> @Model.SubmittedAt.ToString("dd MMM yyyy hh:mm tt")</span>
+            @if (Model.UpdatedAt.HasValue)
+            {
+                <span><strong>Updated:</strong> @Model.UpdatedAt.Value.ToString("dd MMM yyyy hh:mm tt")</span>
+            }
+        </div>
+
+        <p class="fw-medium mb-2">Description</p>
+        <div class="bg-light p-3 rounded mb-4" style="white-space: pre-wrap;">@Model.Description</div>
+
+        @if (!string.IsNullOrEmpty(Model.AdminResponse))
+        {
+            <div class="border-start border-4 ps-3 py-2 mb-4" style="border-color:var(--success);background:var(--success-bg);border-radius:0 var(--radius-sm) var(--radius-sm) 0;">
+                <p class="fw-medium mb-1" style="font-size:13px;color:var(--success);">Admin Response</p>
+                <p class="mb-0" style="white-space: pre-wrap;">@Model.AdminResponse</p>
+            </div>
+        }
+
+        <a href="/Student/Dashboard" class="btn btn-outline-secondary" style="gap:6px;">
+            <i data-lucide="arrow-left" style="width:14px;height:14px;"></i> Back to Dashboard
+        </a>
+    </div>
+</div>

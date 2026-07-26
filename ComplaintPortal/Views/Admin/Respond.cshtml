@@ -1,0 +1,59 @@
+﻿@model ComplaintPortal.Models.Complaint
+@{
+    ViewData["Title"] = "Respond to Complaint";
+}
+
+<div class="page-header">
+    <h3>Respond to Complaint</h3>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card mb-4">
+            <div class="card-body p-4">
+                <h4>@Model.Title</h4>
+                <div class="d-flex flex-wrap gap-3 small text-muted mb-3">
+                    <span><strong>By:</strong> @Model.User?.FullName</span>
+                    <span><strong>Email:</strong> @Model.User?.Email</span>
+                    <span><strong>Category:</strong> @Model.Category</span>
+                    <span><strong>Submitted:</strong> @Model.SubmittedAt.ToString("dd MMM yyyy")</span>
+                </div>
+                <p class="fw-medium mb-2">Description</p>
+                <div class="bg-light p-3 rounded mb-3" style="white-space: pre-wrap;">@Model.Description</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-body p-4">
+                <h5 class="mb-3">
+                    <i data-lucide="message-square" style="width:18px;height:18px;vertical-align:text-bottom;margin-right:6px;"></i>
+                    Respond
+                </h5>
+                <form method="post" asp-action="Respond" asp-route-id="@Model.Id">
+                    <div class="mb-3">
+                        <label class="form-label">Status</label>
+                        <select name="status" class="form-select">
+                            <option value="Pending" selected="@(Model.Status == "Pending")">Pending</option>
+                            <option value="In Progress" selected="@(Model.Status == "In Progress")">In Progress</option>
+                            <option value="Resolved" selected="@(Model.Status == "Resolved")">Resolved</option>
+                            <option value="Rejected" selected="@(Model.Status == "Rejected")">Rejected</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Response</label>
+                        <textarea name="adminResponse" class="form-control" rows="6"
+                                  placeholder="Write your response...">@Model.AdminResponse</textarea>
+                    </div>
+                    <button type="submit" class="btn btn-warning w-100" style="gap:8px;">
+                        <i data-lucide="check" style="width:16px;height:16px;"></i> Submit Response
+                    </button>
+                    <a href="/Admin/Dashboard" class="btn btn-outline-secondary w-100 mt-2" style="gap:6px;">
+                        <i data-lucide="arrow-left" style="width:14px;height:14px;"></i> Cancel
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

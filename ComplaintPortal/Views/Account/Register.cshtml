@@ -1,0 +1,79 @@
+﻿@model ComplaintPortal.Models.ViewModels.RegisterVM
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="row justify-content-center" style="margin-top: 3rem;">
+    <div class="col-md-5 col-lg-4">
+        <div class="card">
+            <div class="card-body p-4">
+                <div class="text-center mb-4">
+                    <div class="hero-icon" style="width:56px;height:56px;border-radius:16px;margin:0 auto 1rem;">
+                        <i data-lucide="user-plus" style="width:24px;height:24px;"></i>
+                    </div>
+                    <h3 class="mb-1">Create Account</h3>
+                    <p class="text-muted small mb-0">Join the Complaint Portal</p>
+                </div>
+                <form asp-action="Register" method="post">
+                    <div class="mb-3">
+                        <label asp-for="FullName" class="form-label"></label>
+                        <input asp-for="FullName" class="form-control" placeholder="Your full name" autocomplete="name" />
+                        <span asp-validation-for="FullName" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label"></label>
+                        <input asp-for="Email" class="form-control" placeholder="you@example.com" autocomplete="email" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label"></label>
+                        <input asp-for="Password" type="password" class="form-control" id="regPassword" autocomplete="new-password" />
+                        <div class="mt-2" style="height:4px;background:var(--border);border-radius:2px;overflow:hidden;">
+                            <div id="passwordStrength" style="width:0%;height:100%;border-radius:2px;background:var(--danger);"></div>
+                        </div>
+                        <small class="text-muted" id="strengthText"></small>
+                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="ConfirmPassword" class="form-label"></label>
+                        <input asp-for="ConfirmPassword" type="password" class="form-control" autocomplete="new-password" />
+                        <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 py-2" style="gap:8px;">
+                        <i data-lucide="user-plus" style="width:16px;height:16px;"></i> Create Account
+                    </button>
+                </form>
+                <p class="text-center mt-3 small text-muted">Already have an account? <a href="/Account/Login">Sign in</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $('#regPassword').on('input', function () {
+            var val = $(this).val();
+            var strength = 0;
+            var bar = $('#passwordStrength');
+            var text = $('#strengthText');
+            if (val.length >= 6) strength += 25;
+            if (val.length >= 10) strength += 25;
+            if (/[A-Z]/.test(val)) strength += 25;
+            if (/[^a-zA-Z0-9]/.test(val)) strength += 25;
+            bar.css('width', strength + '%');
+            if (strength < 25) {
+                bar.css('background', 'var(--danger)');
+                text.text('Too weak').css('color', 'var(--danger)');
+            } else if (strength < 50) {
+                bar.css('background', 'var(--warning)');
+                text.text('Weak').css('color', '#d97706');
+            } else if (strength < 75) {
+                bar.css('background', '#eab308');
+                text.text('Fair').css('color', '#ca8a04');
+            } else {
+                bar.css('background', 'var(--success)');
+                text.text('Strong').css('color', 'var(--success)');
+            }
+        });
+    </script>
+}

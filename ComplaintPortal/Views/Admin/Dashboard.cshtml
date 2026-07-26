@@ -1,0 +1,84 @@
+﻿@model List<ComplaintPortal.Models.Complaint>
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="page-header">
+    <h3>All Complaints</h3>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col"><div class="stat-card"><div class="stat-label">Total</div><div class="stat-value blue">@Model.Count</div></div></div>
+    <div class="col"><div class="stat-card"><div class="stat-label">Pending</div><div class="stat-value amber">@Model.Count(c => c.Status == "Pending")</div></div></div>
+    <div class="col"><div class="stat-card"><div class="stat-label">In Progress</div><div class="stat-value amber">@Model.Count(c => c.Status == "In Progress")</div></div></div>
+    <div class="col"><div class="stat-card"><div class="stat-label">Resolved</div><div class="stat-value green">@Model.Count(c => c.Status == "Resolved")</div></div></div>
+    <div class="col"><div class="stat-card"><div class="stat-label">Rejected</div><div class="stat-value red">@Model.Count(c => c.Status == "Rejected")</div></div></div>
+</div>
+
+<div class="table-wrapper">
+    <div class="p-3 pb-0 d-flex flex-wrap gap-2 align-items-center">
+        <i data-lucide="search" style="width:16px;height:16px;color:var(--text-muted);"></i>
+        <input type="text" id="searchBox" class="form-control search-input" placeholder="Search..." style="max-width:240px;padding-left:34px;">
+        <select id="statusFilter" class="form-select" style="max-width:170px;">
+            <option value="">All Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Resolved">Resolved</option>
+            <option value="Rejected">Rejected</option>
+        </select>
+        <button id="resetFilters" class="btn btn-outline-secondary btn-sm">Clear</button>
+    </div>
+    <table class="table table-hover" id="adminTable">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Student</th>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var c in Model)
+            {
+                <tr data-status="@c.Status">
+                    <td class="text-muted">@c.Id</td>
+                    <td class="fw-medium">@c.User?.FullName</td>
+                    <td>@c.Title</td>
+                    <td><span class="badge bg-secondary">@c.Category</span></td>
+                    <td>
+                        <span class="badge @(c.Status == "Resolved" ? "bg-success" :
+                                                               c.Status == "Rejected" ? "bg-danger" :
+                                                               c.Status == "In Progress" ? "bg-warning" : "bg-info")">
+                            @c.Status
+                        </span>
+                    </td>
+                    <td class="text-muted">@c.SubmittedAt.ToString("dd MMM yyyy")</td>
+                    <td><a href="/Admin/Respond/@c.Id" class="btn btn-sm btn-outline-warning">Respond</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <script>
+        function filterTable() {
+            var search = $('#searchBox').val().toLowerCase();
+            var status = $('#statusFilter').val().toLowerCase();
+            $('#adminTable tbody tr').each(function () {
+                var text = $(this).text().toLowerCase();
+                var rowStatus = $(this).data('status').toLowerCase();
+                $(this).toggle(text.includes(search) && (status === '' || rowStatus === status));
+            });
+        }
+        $('#searchBox, #statusFilter').on('input change', filterTable);
+        $('#resetFilters').on('click', function () {
+            $('#searchBox').val('');
+            $('#statusFilter').val('');
+            filterTable();
+        });
+    </script>
+}
